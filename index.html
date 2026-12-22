@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas, According to Cinema</title>
+<meta name="description" content="An illustrated data story about 128 years of Christmas movies: how they multiplied, what they are made of, and what makes one a classic.">
+<meta name="theme-color" content="#0d1424">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='19' r='11' fill='%23c8323c'/><rect x='13' y='4' width='6' height='5' rx='1' fill='%23e8b44a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..800,100,1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <svg class="lights" id="hero-lights" aria-label="A string of lights. Each bulb is a decade, sized by how many Christmas films it produced."></svg>
+  <div class="hero-text">
+    <p class="kicker">1,641 films · 1898 to 2026</p>
+    <h1>Christmas,<br><span>According to Cinema</span></h1>
+    <p class="lede">Every December the same films come back on. This is a story about all the others too: where Christmas movies came from, what they are made of, and why only a few of them become the ones we watch every year.</p>
+  </div>
+  <a class="scroll-cue" href="#prologue" aria-label="Begin the story"><span></span></a>
+  <svg class="village" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="snowfield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8ea"/><stop offset="1" stop-color="#8f9cba"/></linearGradient>
+    </defs>
+    <path d="M0 190 Q 200 140 420 175 T 860 160 T 1440 150 V300 H0Z" fill="#1b2540"/>
+    <g fill="#121a2e">
+      <path d="M90 200 l22 -55 l22 55z M140 205 l16 -40 l16 40z M1250 175 l24 -60 l24 60z M1300 180 l17 -42 l17 42z M1360 178 l20 -50 l20 50z"/>
+    </g>
+    <!-- houses -->
+    <g class="houses">
+      <g transform="translate(250 150)"><path d="M0 60 V22 L32 0 L64 22 V60Z" fill="#0f1626"/><path d="M-4 24 L32 -2 L68 24" stroke="#dfe6f3" stroke-width="5" fill="none" stroke-linecap="round"/><rect class="win" x="12" y="30" width="12" height="14"/><rect class="win" x="40" y="30" width="12" height="14"/></g>
+      <g transform="translate(360 135)"><path d="M0 75 V30 L45 0 L90 30 V75Z" fill="#111a2c"/><path d="M-5 32 L45 -3 L95 32" stroke="#dfe6f3" stroke-width="6" fill="none" stroke-linecap="round"/><rect class="win" x="14" y="40" width="16" height="18"/><rect class="win" x="60" y="40" width="16" height="18"/><rect x="38" y="50" width="14" height="25" fill="#3a2418"/><rect x="62" y="-8" width="10" height="20" fill="#111a2c"/></g>
+      <!-- cinema -->
+      <g transform="translate(640 95)" class="cinema">
+        <rect x="0" y="20" width="170" height="115" fill="#0e1524"/>
+        <path d="M-6 22 H176" stroke="#dfe6f3" stroke-width="6" stroke-linecap="round"/>
+        <rect x="20" y="40" width="130" height="34" rx="3" fill="#f3e6c8"/>
+        <text x="85" y="62" text-anchor="middle" class="marquee-text">NOW SHOWING</text>
+        <g class="marquee-bulbs" fill="#f5c55a"></g>
+        <rect x="64" y="92" width="42" height="43" fill="#4a2a1a"/>
+        <rect class="win" x="18" y="92" width="30" height="22"/><rect class="win" x="122" y="92" width="30" height="22"/>
+        <path d="M60 20 L85 0 L110 20Z" fill="#0e1524"/><circle cx="85" cy="-4" r="5" fill="#f5c55a" filter="url(#glow)"/>
+      </g>
+      <g transform="translate(900 140)"><path d="M0 70 V28 L40 0 L80 28 V70Z" fill="#111a2c"/><path d="M-5 30 L40 -3 L85 30" stroke="#dfe6f3" stroke-width="6" fill="none" stroke-linecap="round"/><rect class="win" x="14" y="36" width="14" height="16"/><rect class="win" x="52" y="36" width="14" height="16"/><circle cx="40" cy="20" r="6" fill="#2f6b4f" stroke="#c8323c" stroke-width="2"/></g>
+      <g transform="translate(1020 158)"><path d="M0 55 V20 L28 0 L56 20 V55Z" fill="#0f1626"/><path d="M-4 22 L28 -2 L60 22" stroke="#dfe6f3" stroke-width="5" fill="none" stroke-linecap="round"/><rect class="win" x="20" y="28" width="16" height="14"/></g>
+    </g>
+    <path d="M0 230 Q 240 200 520 222 T 1000 214 T 1440 205 V300 H0Z" fill="url(#snowfield)"/>
+    <path d="M0 262 Q 360 240 720 258 T 1440 250 V300 H0Z" fill="#e7ecf6"/>
+  </svg>
+</header>
+
+<main>
+<!-- ============ PROLOGUE ============ -->
+<section id="prologue" class="prose prologue">
+  <p class="read-along">Some films are Christmas movies because Santa shows up. Some because it snows. Some because a man in a vest crawls through an air duct in Los Angeles. We gathered every film catalogued as a Christmas film and looked at them all at once, the famous and the forgotten, to see what the season actually looks like on screen.</p>
+</section>
+
+<!-- ============ CHAPTER I ============ -->
+<section class="chapter" id="ch1">
+  <header class="chapter-head">
+    <p class="chapter-num">Chapter one</p>
+    <h2>A Long Winter’s Snowfall</h2>
+  </header>
+  <div class="scrolly">
+    <figure class="sticky-fig">
+      <svg id="snow-chart" role="img" aria-label="Every Christmas film by release year, stacked as snowflakes into drifts."></svg>
+      <div class="fig-note" id="snow-note"></div>
+    </figure>
+    <div class="steps">
+      <div class="step" data-step="0"><p>Every snowflake here is one film: <strong class="num">1,641</strong> of them, each tagged <em>Christmas film</em> on Wikidata. Hover or tap any flake to see which one.</p></div>
+      <div class="step" data-step="1"><p>Let them settle by the year they came out and the drifts tell the history. It starts with a trickle: a one-minute British short called <em>Santa Claus</em> in 1898, then Georges Méliès’s <em>The Christmas Dream</em> in 1900.</p></div>
+      <div class="step" data-step="2"><p>The 1940s gave us the films that still define the season: <em>It’s a Wonderful Life</em>, <em>Miracle on 34th Street</em>, and a few years later <em>White Christmas</em>. Hollywood made only a handful each winter, and many of them stuck.</p></div>
+      <div class="step" data-step="3"><p>Then the snow got heavy. The 2010s alone brought <strong class="num">495</strong> Christmas films, more than every decade before 1990 put together.</p></div>
+      <div class="step" data-step="4"><p>The drift looks thinner after 2020, but don’t read too much into it. Volunteers catalogue films years after release, so the newest flakes are still landing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Interlude: made for TV -->
+<section class="interlude" id="tv">
+  <div class="prose">
+    <h3>Who made all that snow?</h3>
+    <p>For most of film history, Christmas came to the cinema. From the 1970s on, it moved into the living room. Each strand below is one decade of titles in IMDb’s 2023 holiday listings, with every bulb standing for one twentieth of them.</p>
+  </div>
+  <figure class="wide-fig">
+    <div class="legend" id="tv-legend"></div>
+    <div id="tv-strands" role="img" aria-label="Share of Christmas titles made for cinema, for TV, or for home video, by decade."></div>
+    <figcaption>In the 1970s, <strong>54 of 64</strong> titles were made for television. Since then TV movies have been most of the season every decade, until streaming films started counting as movies again.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ CHAPTER II ============ -->
+<section class="chapter" id="ch2">
+  <header class="chapter-head">
+    <p class="chapter-num">Chapter two</p>
+    <h2>The Anatomy of a Christmas Movie</h2>
+  </header>
+  <div class="scrolly">
+    <figure class="sticky-fig">
+      <svg id="tree-chart" role="img" aria-label="A Christmas tree with one ornament per story ingredient, sized by how many plots mention it."></svg>
+      <div class="era-toggle" id="era-toggle" role="group" aria-label="Show ingredients for"></div>
+    </figure>
+    <div class="steps">
+      <div class="step" data-step="0"><p>We read the short plot descriptions of <strong class="num">1,386</strong> films and looked for eleven ingredients. Each ornament is one of them, and its size shows how many plots mention it.</p></div>
+      <div class="step" data-step="1"><p><strong>Family</strong> is the biggest ornament on the tree by far, in about a third of all plots. Santa shows up in only one in eight.</p></div>
+      <div class="step" data-step="2"><p>Now look at the films made before 1990. The tree is sparse: Santa, family, Christmas Eve, and not much else.</p></div>
+      <div class="step" data-step="3"><p>Since 2010 the tree has filled out. Romance and work more than doubled. Going home grew sixfold, and magic and small towns tripled. Santa, Christmas Eve and redemption got smaller.</p></div>
+      <div class="step" data-step="4">
+        <p>Put the growing ornaments together and you get the modern recipe:</p>
+        <div class="recipe">
+          <p class="recipe-title">The 2010s Christmas movie</p>
+          <ol>
+            <li>Someone busy with <b>work</b> in the big city</li>
+            <li><b>travels</b> <b>home</b> to a <b>small town</b></li>
+            <li>for <b>family</b> at Christmas</li>
+            <li>and falls in <b>love</b>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="method-note prose">How we tagged them: we matched words in each film’s short description. A tag means the description mentions the ingredient; a missing tag doesn’t prove the film lacks it.</p>
+</section>
+
+<!-- Interlude: marquee words -->
+<section class="interlude" id="words">
+  <div class="prose">
+    <h3>What the marquee says</h3>
+    <p>Almost every one of these titles has the word <em>Christmas</em> in it. These are the words that come next most often, era by era.</p>
+  </div>
+  <div class="marquees" id="marquees"></div>
+  <p class="prose caption">Before 1990, one title in seven was a <em>Christmas Carol</em>. Since 2010 it is about one in thirty-five, and the newcomers are <em>love</em>, <em>royal</em> and <em>wedding</em>.</p>
+</section>
+
+<!-- ============ CHAPTER III ============ -->
+<section class="chapter" id="ch3">
+  <header class="chapter-head">
+    <p class="chapter-num">Chapter three</p>
+    <h2>What Makes a Classic</h2>
+  </header>
+  <div class="scrolly">
+    <figure class="sticky-fig">
+      <svg id="classic-chart" role="img" aria-label="Christmas films plotted by year and audience rating, sized by number of ratings."></svg>
+      <div class="fig-legend" id="classic-legend"></div>
+    </figure>
+    <div class="steps">
+      <div class="step" data-step="0"><p>Every light here is a film that at least <strong class="num">1,000</strong> people rated on IMDb, <strong class="num">635</strong> in all. Higher means better loved.</p></div>
+      <div class="step" data-step="1"><div><p>Follow the garland. Old Christmas films score around <strong class="num">7.3</strong> out of 10, and films from the 2000s on score about <strong class="num">6.2</strong>.</p><p>It isn’t that films got worse. Time is a filter: nobody is still rating the forgettable films of 1952, only the ones people loved.</p></div></div>
+      <div class="step" data-step="2"><p>Now size each light by how many people rated it. The brightest bulb on the whole string is <em>Die Hard</em>, with over 900,000 ratings. Whatever you think about the argument, the audience has voted with its remote.</p></div>
+      <div class="step" data-step="3"><p>The true classics sit high <em>and</em> bright: <em>It’s a Wonderful Life</em>, <em>Home Alone</em>, <em>A Christmas Story</em>, <em>The Nightmare Before Christmas</em>. And one newcomer has already joined them: the animated <em>Klaus</em>, from 2019.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Interlude: ingredients don't matter -->
+<section class="interlude" id="ingredients">
+  <div class="prose">
+    <h3>So is there a secret ingredient?</h3>
+    <p>For each ingredient, here is the typical rating of films that have it (filled ornament) next to films that don’t (open ring).</p>
+  </div>
+  <figure class="wide-fig">
+    <div id="dumbbells" role="img" aria-label="Median rating with and without each story ingredient."></div>
+    <figcaption>Every ingredient lands between <strong>6.0 and 6.4</strong>. Snow and magic pull slightly down, but none of them makes a classic. TV movies and cinema releases tie too, at a median of 6.3. What makes a classic isn’t on this list.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ CHAPTER IV ============ -->
+<section class="chapter" id="ch4">
+  <header class="chapter-head">
+    <p class="chapter-num">Chapter four</p>
+    <h2>Trim Your Own Tree</h2>
+    <p class="chapter-sub">Pick the ingredients your perfect Christmas movie needs. The films that match light up.</p>
+  </header>
+  <div class="explorer">
+    <div class="controls">
+      <fieldset>
+        <legend>Ingredients</legend>
+        <div class="chips" id="pick-themes"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Era</legend>
+        <div class="chips" id="pick-era"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Made for</legend>
+        <div class="chips" id="pick-kind"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Sort by</legend>
+        <div class="chips" id="pick-sort"></div>
+      </fieldset>
+      <button class="cta" id="globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M6 19h12l-1.5 3h-9z"/><path d="M9 9l.01 0M14 7l.01 0M12 12l.01 0"/></svg>Shake the snow globe</button>
+    </div>
+    <div class="explore-fig">
+      <svg id="explore-tree" role="img" aria-label="Every rated film as a light on a tree; matching films glow."></svg>
+      <p class="match-count" id="match-count" aria-live="polite"></p>
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+</section>
+
+<!-- ============ EPILOGUE ============ -->
+<section class="epilogue">
+  <div class="window-scene" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <defs>
+        <radialGradient id="fire" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".5" stop-color="#e2733a"/><stop offset="1" stop-color="#5a1f1a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="roomglow" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#7a3b22"/><stop offset="1" stop-color="#1a1220"/></radialGradient>
+      </defs>
+      <rect x="40" y="20" width="320" height="250" rx="6" fill="url(#roomglow)"/>
+      <rect x="140" y="150" width="120" height="100" fill="#2a1a14"/>
+      <rect x="128" y="140" width="144" height="14" rx="2" fill="#4a2c1e"/>
+      <ellipse class="flame" cx="200" cy="230" rx="44" ry="40" fill="url(#fire)"/>
+      <g class="stockings"><path d="M150 154 v26 h-10 q-8 0 -8 8 h22 v-34z" fill="#c8323c"/><path d="M240 154 v26 h-10 q-8 0 -8 8 h22 v-34z" fill="#2f6b4f"/></g>
+      <path d="M200 20 V270 M40 145 H360" stroke="#0d1424" stroke-width="10"/>
+      <rect x="40" y="20" width="320" height="250" rx="6" fill="none" stroke="#0d1424" stroke-width="14"/>
+      <path d="M33 22 q40 -16 80 0 q40 -16 80 0 q40 -16 80 0 q40 -16 80 0 q20 -8 34 0" stroke="#e7ecf6" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="26" y="268" width="348" height="14" rx="4" fill="#e7ecf6"/>
+    </svg>
+  </div>
+  <div class="prose">
+    <h2>The Lights Stay On</h2>
+    <p>Christmas movies have never been more plentiful, and they have never been more alike. The data can tell you that family is in a third of them, that romance has more than doubled, that <em>Die Hard</em> gets more votes than anything with Santa in it.</p>
+    <p>What it can’t tell you is why you’ll put one particular film on again this year. That part was never in the plot description. It’s the room you watch it in.</p>
+    <p class="signoff">Merry Christmas.</p>
+  </div>
+</section>
+</main>
+
+<footer class="colophon prose">
+  <h2>About the data</h2>
+  <p><strong>The snowfall</strong> uses 1,641 items tagged <em>Christmas film</em> on <a href="https://www.wikidata.org/wiki/Q28026639">Wikidata</a> (CC0) with a known release year up to 2026, collected December 2026.</p>
+  <p><strong>TV versus cinema and title words</strong> use the IMDb holiday-movie snapshot published by <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-12-12">TidyTuesday</a> (December 2023), limited to titles flagged as Christmas or matching a Wikidata Christmas film.</p>
+  <p><strong>Plot ingredients</strong> come from keyword matching on short descriptions from Jonathan Bown’s <a href="https://www.kaggle.com/datasets/jonbown/christmas-movies">Kaggle Christmas movies dataset</a> and Wikipedia’s <a href="https://en.wikipedia.org/wiki/List_of_Christmas_films">List of Christmas films</a>. They are rough lexical tags, not a human reading.</p>
+  <p><strong>Ratings</strong> are 2023 IMDb snapshots from those two datasets, one per film (whichever had more votes), for films with at least 1,000 ratings. They are shown rounded to the nearest half point. Popularity on IMDb skews toward English-language films and toward people who rate films online.</p>
+  <p class="credit">Made by <a href="https://bitanyadarge.com">Bitanya Darge</a>, December 2026.</p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="main.js" type="module"></script>
+</body>
+</html>
