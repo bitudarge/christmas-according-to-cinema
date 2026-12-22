@@ -152,7 +152,7 @@ h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1.1; margin:
 .axis text, .tick text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
 .axis path, .axis line { stroke: oklch(1 0 0 / 0.18); }
 .grid line { stroke: oklch(1 0 0 / 0.07); }
-.hand { font-family: var(--hand); font-size: 22px; fill: var(--ink); }
+.hand { font-family: var(--hand); font-size: 22px; fill: var(--ink); paint-order: stroke; stroke: var(--night); stroke-width: 5px; stroke-linejoin: round; }
 .hand.gold { fill: var(--gold); }
 .annot-line { stroke: var(--ink-2); fill: none; stroke-width: 1.4; }
 .label { font-family: var(--body); font-size: 15px; fill: var(--ink); }
@@ -195,10 +195,13 @@ h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1.1; margin:
 
 #dumbbells svg { width: 100%; overflow: visible; }
 
+.era-toggle { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+@media (max-width: 499px) { .era-toggle { gap: 0.3rem; } .era-toggle .chip { font-size: 0.88rem; padding-inline: 0.6rem; } }
+
 /* ---------- explorer ---------- */
 .explorer { max-width: 1320px; margin: 0 auto; padding: 0 16px 10vh; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) {
-  .explorer { grid-template-columns: 21rem minmax(0, 1fr); grid-template-areas: "c f" "r r"; align-items: start; }
+  .explorer { grid-template-columns: 21rem minmax(0, 1fr); grid-template-areas: "c f" "c r"; align-items: start; }
   .controls { grid-area: c; position: sticky; top: 2rem; }
   .explore-fig { grid-area: f; }
   .results { grid-area: r; }
