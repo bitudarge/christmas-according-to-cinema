@@ -218,7 +218,7 @@ const snowChart = (() => {
   function annotate(fn) {
     const a = svg.select(".annot");
     a.selectAll("*").remove();
-    if (fn) a.attr("opacity", 0).transition().delay(dur(500)).duration(dur(400)).attr("opacity", 1), fn(a);
+    if (fn) a.attr("opacity", 0).transition().delay(dur(500)).duration(dur(400)).attr("opacity", 1), fn(a), a.selectAll("text").raise();
   }
   function hand(a, x, y, text, anchor = "start", cls = "hand") {
     return a.append("text").attr("class", cls).attr("x", x).attr("y", y).attr("text-anchor", anchor).text(text);
@@ -257,9 +257,10 @@ const snowChart = (() => {
     });
     if (step === 2) annotate(a => {
       famous.forEach((f, i) => {
-        const tx = small ? x(1905) : f.px - 150 + i * 30, ty = m.t + 30 + i * 30;
+        const tx = small ? x(1905) : f.px + 40 + i * 30, ty = m.t + 30 + i * 30;
         hand(a, tx, ty, `${f.t} (${f.y})`, "start", "hand gold");
-        arrow(a, tx + 40, ty + 6, f.px, f.py - r * 2);
+        if (small) arrow(a, tx + 40, ty + 6, f.px, f.py - r * 2);
+        else arrow(a, tx - 6, ty - 6, f.px, f.py - r * 2);
       });
     });
     if (step === 3) {
@@ -353,7 +354,7 @@ const treeChart = (() => {
     const slots = {};
     const rowYs = [0.3, 0.5, 0.7, 0.9].map(f => top + f * (bot - top));
     rowsDef.forEach((row, ri) => {
-      const y = rowYs[ri], w = hw(y) * 0.78;
+      const y = rowYs[ri], w = hw(y) * (row.length === 2 ? 1 : 0.78);
       const pts = row.map((t, i) => [cx - w + (2 * w * (i + 0.5)) / row.length, y + Math.sin(i + ri) * 6]);
       g.append("path").attr("d", d3.line().curve(d3.curveNatural)([[cx - w * 1.15, y - 18], ...pts.map(p => [p[0], p[1] - 14]), [cx + w * 1.15, y - 18]]))
         .attr("stroke", "#f2c45c").attr("stroke-opacity", 0.55).attr("stroke-width", 1.4).attr("fill", "none").attr("stroke-dasharray", "1 5").attr("stroke-linecap", "round");
@@ -373,6 +374,7 @@ const treeChart = (() => {
     orn.append("rect").attr("class", "cap").attr("width", 8).attr("height", 5).attr("x", -4).attr("rx", 1).attr("fill", "#c9b07a");
     orn.append("text").attr("class", "label").attr("text-anchor", "middle").style("font-size", W < 500 ? "13px" : "15px");
     orn.append("text").attr("class", "label-num").attr("text-anchor", "middle");
+    orn.selectAll("text").attr("paint-order", "stroke").attr("stroke", "#163a2c").attr("stroke-width", 4).attr("stroke-linejoin", "round");
     orn.on("pointermove pointerdown", (ev, t) => {
       const lines = eraKeys.map(k => `${eraLabel[k]}: ${Math.round(eras[k][t] * 100)}%`).join("<br>");
       showTip(`<b>${THEME_NAME[t]}</b><span class="tt-meta">${lines}</span>`, ev.clientX, ev.clientY);
@@ -388,14 +390,15 @@ const treeChart = (() => {
     const T = sel => sel.transition().duration(instant ? 0 : dur(700)).ease(d3.easeBackOut.overshoot(1.4));
     const orn = svg.selectAll("g.orn");
     const r = t => Math.max(3, rs(vals[t]));
+    const lift = t => (L.W < 500 && rowsDef.slice(0, -1).some(row => row.indexOf(t) === 1) ? 26 : 0);
     T(orn).attr("opacity", t => (focus && !focus.has(t) ? 0.28 : 1));
     T(orn.select(".ball")).attr("r", r);
     T(orn.select(".halo")).attr("r", t => r(t) * 1.4);
     T(orn.select(".shine")).attr("cx", t => -r(t) * 0.35).attr("cy", t => -r(t) * 0.35).attr("rx", t => r(t) * 0.22).attr("ry", t => r(t) * 0.3);
     T(orn.select(".cap")).attr("y", t => -r(t) - 4);
     T(orn.select(".string")).attr("y2", t => -r(t) - 3);
-    T(orn.select(".label")).attr("y", t => r(t) + 18).text(t => THEME_NAME[t]);
-    T(orn.select(".label-num")).attr("y", t => r(t) + 33).text(t => `${Math.round(vals[t] * 100)}%`);
+    T(orn.select(".label")).attr("y", t => r(t) + 18 + lift(t)).text(t => THEME_NAME[t]);
+    T(orn.select(".label-num")).attr("y", t => r(t) + 33 + lift(t)).text(t => `${Math.round(vals[t] * 100)}%`);
     const showGhost = era === "2010 on";
     T(orn.select(".ghost")).attr("r", t => Math.max(3, rs(before[t]))).attr("opacity", showGhost ? 0.8 : 0);
   }
@@ -442,7 +445,7 @@ const classicChart = (() => {
     const [W, H] = size(svg.node());
     const m = { t: 30, r: 16, b: 34, l: 36 };
     const x = d3.scaleLinear().domain([1930, 2025]).range([m.l, W - m.r]);
-    const y = d3.scaleLinear().domain([2.5, 9]).range([H - m.b, m.t]);
+    const y = d3.scaleLinear().domain([1, 9.2]).range([H - m.b, m.t]);
     const rv = d3.scaleSqrt().domain([1000, d3.max(films, f => f.v)]).range([1.6, Math.min(26, W / 32)]);
     // deterministic jitter inside each half-point row
     films.forEach(f => {
@@ -450,10 +453,10 @@ const classicChart = (() => {
       f.px = x(f.y + (j - 0.5) * 0.8); f.py = y(f.r + (((f.i * 7919) % 100) / 100 - 0.5) * 0.36);
     });
     L = { x, y, rv, W, H, m };
-    svg.append("g").attr("class", "grid").selectAll("line").data([4, 5, 6, 7, 8]).join("line")
+    svg.append("g").attr("class", "grid").selectAll("line").data([2, 3, 4, 5, 6, 7, 8]).join("line")
       .attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l - 8},0)`)
-      .call(d3.axisLeft(y).tickValues([3, 4, 5, 6, 7, 8, 9]).tickSize(0)).call(g => g.select(".domain").remove());
+      .call(d3.axisLeft(y).tickValues([2, 3, 4, 5, 6, 7, 8, 9]).tickSize(0)).call(g => g.select(".domain").remove());
     svg.append("text").attr("class", "label-num").attr("x", m.l - 8).attr("y", m.t - 14).attr("text-anchor", "end").text("/10");
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b + 10})`)
       .call(d3.axisBottom(x).tickValues(W < 600 ? [1940, 1980, 2020] : d3.range(1930, 2030, 10)).tickFormat(d3.format("d")).tickSize(0))
@@ -500,16 +503,24 @@ const classicChart = (() => {
       if (modern) hand(modern[0], modern[1] + 40, `${modern[2].median.toFixed(1)} in the ${modern[2].dec}s`, "middle", "hand gold");
     }
     if (step === 2 && giant) {
-      const tx = Math.max(m.l + 10, giant.px - (W < 600 ? 60 : 200)), ty = y(4);
+      const tx = W < 600 ? m.l + 10 : Math.max(m.l + 10, giant.px - 200), ty = y(4);
       hand(tx, ty, "Die Hard (1988)", "start", "hand gold");
       hand(tx, ty + 24, "the most-rated Christmas film", "start");
       line(tx + 60, ty - 22, giant.px, giant.py + rv(giant.v) + 4);
     }
-    if (step === 3) classics.forEach((f, i) => {
-      const leftSide = f.px > W * 0.6;
-      const lx = f.px + (leftSide ? -1 : 1) * (rv(f.v) + 10), ly = f.py - 8 - (i % 2) * 16;
-      hand(lx, W < 600 && f.t.length > 18 ? ly : ly, W < 600 ? f.t.replace("The Nightmare Before Christmas", "Nightmare") : f.t, leftSide ? "end" : "start", "hand gold").style("font-size", W < 600 ? "17px" : "21px");
-    });
+    if (step === 3) {
+      const placed = [];
+      const hits = b => placed.some(p => b.x < p.x + p.width + 6 && p.x < b.x + b.width + 6 && b.y < p.y + p.height && p.y < b.y + b.height);
+      classics.forEach(f => {
+        const leftSide = f.px > W * 0.6;
+        const lx = f.px + (leftSide ? -1 : 1) * (rv(f.v) + 10), ly0 = f.py - 8;
+        const t = hand(lx, ly0, W < 600 ? f.t.replace("The Nightmare Before Christmas", "Nightmare") : f.t, leftSide ? "end" : "start", "hand gold").style("font-size", W < 600 ? "17px" : "21px");
+        let ly = ly0, b = t.node().getBBox();
+        while (hits(b) && ly > 0) { ly -= 8; t.attr("y", ly); b = t.node().getBBox(); }
+        placed.push(b);
+        if (ly < ly0 - 10) a.insert("path", ":first-child").attr("class", "annot-line").attr("d", `M${lx + (leftSide ? -10 : 10)},${ly + 6} L${f.px + (leftSide ? -1 : 1) * rv(f.v) * 0.7},${f.py - rv(f.v) * 0.7}`);
+      });
+    }
   }
 
   build();
@@ -521,7 +532,7 @@ scrolly("ch3", classicChart);
 function drawDumbbells() {
   const wrap = d3.select("#dumbbells"); wrap.selectAll("*").remove();
   const rows = [...data.themeRatings].sort((a, b) => b.with - a.with);
-  const W = Math.max(300, wrap.node().getBoundingClientRect().width), rowH = 40, m = { t: 24, r: 56, b: 30, l: W < 500 ? 104 : 140 };
+  const W = Math.max(300, wrap.node().getBoundingClientRect().width), rowH = 40, m = { t: 24, r: W < 500 ? 72 : 56, b: 30, l: W < 500 ? 104 : 140 };
   const H = m.t + m.b + rows.length * rowH;
   const svg = wrap.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
   const x = d3.scaleLinear().domain([5.8, 6.7]).range([m.l, W - m.r]);
@@ -533,8 +544,8 @@ function drawDumbbells() {
   g.append("line").attr("x1", d => x(d.without)).attr("x2", d => x(d.with)).attr("stroke", C.ink2).attr("stroke-opacity", 0.5).attr("stroke-width", 2);
   g.append("circle").attr("cx", d => x(d.without)).attr("r", 7).attr("fill", "none").attr("stroke", C.ink2).attr("stroke-width", 2);
   g.append("circle").attr("cx", d => x(d.with)).attr("r", 8).attr("fill", d => THEME_COLOR[d.theme]).attr("stroke", "#0d1424").attr("stroke-width", 2);
-  g.append("text").attr("class", "label-num").attr("x", W - m.r + 12).attr("dy", "0.35em").text(d => `${d.n} films`);
-  svg.append("text").attr("class", "label-num").attr("x", m.l - 16).attr("y", 10).attr("text-anchor", "end").text("median rating /10");
+  g.append("text").attr("class", "label-num").attr("x", W - 4).attr("dy", "0.35em").attr("text-anchor", "end").text(d => `${d.n} films`);
+  svg.append("text").attr("class", "label-num").attr("x", (m.l + W - m.r) / 2).attr("y", 10).attr("text-anchor", "middle").text("median rating /10");
   g.on("pointermove pointerdown", (ev, d) => showTip(`<b>${THEME_NAME[d.theme]}</b><span class="tt-meta">With it: ${d.with.toFixed(1)} (${d.n} films)<br>Without it: ${d.without.toFixed(1)}</span>`, ev.clientX, ev.clientY))
     .on("pointerleave", hideTip);
 }
